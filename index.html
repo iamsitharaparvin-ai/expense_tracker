@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-gray-100 font-sans ">
+
+    <!-- Header -->
+    <div class="text-center mt-6">
+        <h1 class="text-2xl font-bold text-green-600">GeeksforGeeks</h1>
+        <p class="text-gray-600">Expense Tracker Using JavaScript</p>
+    </div>
+    <!-- balance card -->
+    <div class="flex justify-center mt-6">
+        <div class="bg-white shadow-md rounded p-8 w-80 text-center">
+            <h2 class="text-lg font-semibold">✔ Balance: 2000</h2>
+
+            <div class="flex justify-between mt-4 text-sm">
+                <div>
+                    <p class="text-gray-500">Total Income</p>
+                    <p class="text-green-600 font-bold">25000</p>
+                </div>
+                <div>
+                    <p class="text-gray-500">Total Expenses</p>
+                    <p class="text-red-600 font-bold">23000</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Section -->
+    <div class="flex items-center   grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
+
+        <!-- Expenses Table -->
+        <div class=" ">
+            <h3 class="text-lg font-bold text-center mb-3">Expenses</h3>
+            <div class="flex justify-between items-center p-8 ">
+
+
+                <table class="w-full text-sm border  ">
+                    <thead>
+                        <tr class="bg-green-500 text-white pb-4">
+                            <th class="p-2">S.no.</th>
+                            <th class="p-2">Name</th>
+                            <th class="p-2">Amount</th>
+                            <th class="p-2">Type</th>
+                            <th class="p-2">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-center" id="expenseTable">
+                        <tr class="border-t">
+                            <td class="p-2">1</td>
+                            <td class="p-2">income</td>
+                            <td class="p-2">25000</td>
+                            <td class="p-2 text-green-600">+</td>
+                            <td class="p-2 text-red-500 ">✖</td>
+                        </tr>
+                        <tr class="border-t ">
+                            <td class="p-3">2</td>
+                            <td class="p-2">rent</td>
+                            <td class="p-2">18000</td>
+                            <td class="p-2 text-red-600">-</td>
+                            <td class="p-2 text-red-500 ">✖</td>
+                        </tr>
+                        <tr class="border-t">
+                            <td class="p-2">3</td>
+                            <td class="p-2">food</td>
+                            <td class="p-2">5000</td>
+                            <td class="p-2 text-red-600">-</td>
+                            <td class="p-2 text-red-500 cursor-pointer">✖</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add Expense Form -->
+        <div class="w-3/4 mx-auto">
+            <h3 class="text-lg font-bold text-center mb-3">Add new</h3>
+
+            <form id="expenseForm">
+
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Entry type:</label>
+                    <select class="w-full border rounded p-2" id="type">
+                        <option>+</option>
+                        <option>-</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Name:</label>
+                    <input type="text" placeholder="Name" class="w-full border rounded p-2" id="name" />
+                </div>
+
+                <div>
+                    <label class="block text-sm text-gray-600 mb-1">Amount:</label>
+                    <input type="text" placeholder="Amount" class="w-full border rounded p-2" id="amount" />
+                </div>
+
+                <button type="submit" class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600 mt-2">
+                    Add Entry
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+
+    <script>
+const form = document.getElementById("expenseForm");
+const table = document.getElementById("expenseTable");
+
+form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const type = document.getElementById("type").value;
+    const name = document.getElementById("name").value;
+    const amount = document.getElementById("amount").value;
+
+    if (!name || !amount) {
+        alert("Please enter Name and Amount");
+        return;
+    }
+    let row = document.createElement("tr");
+    row.classList.add("border-t");
+
+    row.innerHTML = `
+        <td class="p-2"></td>
+        <td class="p-2">${name}</td>
+        <td class="p-2">${amount}</td>
+        <td class="p-2 ${type === '+' ? 'text-green-600' : 'text-red-600'}">
+            ${type}
+        </td>
+        <td class="p-2">
+            <button type="button" class="text-red-500" onclick="deleteRow(this)">✖</button>
+        </td>
+    `;
+
+    table.appendChild(row);
+
+    updateNumbers(); 
+    form.reset();
+});
+
+function deleteRow(btn) {
+    btn.closest("tr").remove();
+    updateNumbers();  
+}
+
+function updateNumbers() {
+    const rows = table.querySelectorAll("tr");
+
+    rows.forEach((row, index) => {
+        row.cells[0].textContent = index + 1;
+    });
+}
+</script>
+
+</body>
+
+</html>
